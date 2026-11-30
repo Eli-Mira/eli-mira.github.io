@@ -13,7 +13,7 @@
   "package.json": "0c219bce19e21e41faa5b310e4a43dc7277e60ac96d32c51532dc43d6d41310f",
   "public/artwork/eli-abstract.svg": "193d00697753afaf1489da31d5e1214bdfce70f8e653dcd5e3ab7472cb6748ba",
   "public/favicon.ico": "49f558e06dd75f8e796bed4f4aa4a511c35e042339a19d75d0ad27ec76ae4867",
-  "README.md": "bae605bd7c261805a263f3b614df053fa5f12eed895e397ffb6d7ded60096a23",
+  "README.md": "4c007f1f74dc47cb239f9c01fecfbc846e6fbadd070c155111cbafe353968000",
   "scripts/check-budget.mjs": "46fe6807e57652825f02f3629bb65b2d92f6b0cb6d12b5b46c7293fb3fd765b7",
   "scripts/file-hash.js": "cff31201b2d27591e3d0f01f369b27805d22160a02e6d414dfc142b51dd658b7",
   "scripts/manifest.mjs": "8f519724a2b2a22c5e00dafe234d58a840f4a6df5c41ea1863ae3a1932e87908",
