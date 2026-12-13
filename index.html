@@ -1,41 +1,132 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="%ROBOTS%" />
-    <meta name="theme-color" content="#0A0614" />
-    <meta name="description" content="Eli's REDLINE // OVERDRIVE portfolio reference. Software projects, AI experiments and an original ASCII interface for Lain." />
-    <!-- The policy is set as a meta tag because GitHub Pages does not read
-         the _headers file. The build fills in the script hashes, so the
-         policy can never stop matching the scripts that are really there. -->
-    <meta http-equiv="Content-Security-Policy" content="%POLICY%" />
-    <link rel="icon" href="./favicon.ico" />
-    <title>ELI / REDLINE // OVERDRIVE</title>
-    <script>
-      // This page is not meant to be framed. GitHub Pages can send neither
-      // X-Frame-Options nor frame-ancestors, so this is the guard that is
-      // left, and it runs before anything else is loaded.
-      if (window.top !== window.self) window.top.location = window.self;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0910">
+  <meta name="description" content="EliMira Builds is a software studio for websites, backends, POS and ERP systems, and automation tools.">
+  <title>EliMira Builds | Software Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top" aria-label="EliMira Builds home">
+        <span class="brand-mark" aria-hidden="true">ELM</span>
+        <span>EliMira Builds</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-      // Reserve the entrance animation before first paint, so the title
-      // sequence never flashes its final state. The failsafe releases the
-      // content if the motion runtime cannot load.
-      (function () {
-        var root = document.documentElement;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        root.classList.add('hero-pending');
-        root.classList.add('reveal-pending');
-        window.__motionFailsafe = setTimeout(function () {
-          root.classList.remove('hero-pending');
-          root.classList.remove('reveal-pending');
-        }, 4000);
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>This reference requires JavaScript for its project selector and scripted Lain interface. No model service or personal information is loaded.</noscript>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Software studio <span class="eyebrow-divider">/</span> Egypt</p>
+        <h1 id="hero-title">Software for the work you do.</h1>
+        <p class="hero-summary">EliMira Builds makes custom websites, secure backends, POS and ERP systems, and automation tools.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:elimirabuilds@gmail.com">Contact by email <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="studio-note" aria-label="Studio details">
+        <p class="note-label">EliMira Builds <span>(ELM)</span></p>
+        <div class="note-rule"></div>
+        <p class="note-line"><span>01</span> Led by Eli</p>
+        <p class="note-line"><span>02</span> Based in Egypt</p>
+        <p class="note-line"><span>03</span> English / Arabic</p>
+        <p class="note-foot">Websites · POS &amp; ERP · Automation</p>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="section-index">01 <span>/</span> Work</p>
+        <h2 id="work-title">Selected projects</h2>
+        <p class="section-intro">Three projects, each linked to its source. Novara also has a live demo.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project project-novara">
+          <div class="project-top"><span class="project-number">01</span><span class="project-type">Web platform</span></div>
+          <h3>Novara</h3>
+          <p class="project-description">A workspace for student teams, tasks and hackathons, with a public scoreboard.</p>
+          <ul class="stack-list" aria-label="Novara technology">
+            <li>React</li><li>TypeScript</li><li>PostgreSQL / Supabase</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Eli-Mira/novara-platform">Repository <span aria-hidden="true">↗</span></a>
+            <a href="https://eli-mira.github.io/novara-platform/">Live demo <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project project-hearth">
+          <div class="project-top"><span class="project-number">02</span><span class="project-type">Desktop software</span></div>
+          <h3>Hearth POS</h3>
+          <p class="project-description">A restaurant POS codebase with order and checkout flows, plus kitchen and manager screens.</p>
+          <ul class="stack-list" aria-label="Hearth POS technology">
+            <li>Python</li><li>PySide6</li><li>Alembic</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Eli-Mira/hearth-pos">Repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project project-harness">
+          <div class="project-top"><span class="project-number">03</span><span class="project-type">Developer tool</span></div>
+          <h3>HarnessXGate</h3>
+          <p class="project-description">A Python multi-engine model router with a local dashboard, command-line tool, and MCP server.</p>
+          <ul class="stack-list" aria-label="HarnessXGate technology">
+            <li>Python</li><li>Dashboard</li><li>MCP</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Eli-Mira/HarnessXGate">Repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="wrap services-layout">
+        <div class="section-heading">
+          <p class="section-index">02 <span>/</span> Services</p>
+          <h2 id="services-title">What I build</h2>
+        </div>
+        <ul class="service-list">
+          <li><span>01</span> Custom websites</li>
+          <li><span>02</span> Secure backends</li>
+          <li><span>03</span> POS and ERP systems</li>
+          <li><span>04</span> Automation tools</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="section-index">03 <span>/</span> Contact</p>
+        <h2 id="contact-title">Have a project in mind?</h2>
+        <p class="contact-copy">Send a short note about what you need.</p>
+      </div>
+      <div class="contact-details">
+        <a class="email-link" href="mailto:elimirabuilds@gmail.com">elimirabuilds@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="contact-links">
+          <a href="https://github.com/Eli-Mira" rel="me">GitHub</a>
+          <span class="contact-handle">@elimirabuilds</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top">EliMira Builds <span>(ELM)</span></a>
+      <p>Egypt <span aria-hidden="true">·</span> English / Arabic</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
 </html>
