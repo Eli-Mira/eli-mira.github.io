@@ -1,41 +1,522 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="%ROBOTS%" />
-    <meta name="theme-color" content="#0A0614" />
-    <meta name="description" content="Eli's REDLINE // OVERDRIVE portfolio reference. Software projects, AI experiments and an original ASCII interface for Lain." />
-    <!-- The policy is set as a meta tag because GitHub Pages does not read
-         the _headers file. The build fills in the script hashes, so the
-         policy can never stop matching the scripts that are really there. -->
-    <meta http-equiv="Content-Security-Policy" content="%POLICY%" />
-    <link rel="icon" href="./favicon.ico" />
-    <title>ELI / REDLINE // OVERDRIVE</title>
-    <script>
-      // This page is not meant to be framed. GitHub Pages can send neither
-      // X-Frame-Options nor frame-ancestors, so this is the guard that is
-      // left, and it runs before anything else is loaded.
-      if (window.top !== window.self) window.top.location = window.self;
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06060A">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="EliMira Builds is a software studio led by Eli in Egypt. We build custom web apps, PostgreSQL backends, desktop POS software, and workflow automation tools.">
+  <title>EliMira Builds · Software Studio</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-      // Reserve the entrance animation before first paint, so the title
-      // sequence never flashes its final state. The failsafe releases the
-      // content if the motion runtime cannot load.
-      (function () {
-        var root = document.documentElement;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        root.classList.add('hero-pending');
-        root.classList.add('reveal-pending');
-        window.__motionFailsafe = setTimeout(function () {
-          root.classList.remove('hero-pending');
-          root.classList.remove('reveal-pending');
-        }, 4000);
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>This reference requires JavaScript for its project selector and scripted Lain interface. No model service or personal information is loaded.</noscript>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-violet"></div>
+    <div class="aurora-orb aurora-crimson"></div>
+  </div>
+
+  <header class="island-wrap">
+    <nav class="island-nav" id="primary-nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="EliMira Builds home" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" width="24" height="24">
+            <path d="M20 26 H86 L74 44 H20 Z" fill="#FFFFFF"/>
+            <path d="M20 52 H70 L58 70 H20 Z" fill="#FFFFFF"/>
+            <path d="M20 78 H98 L86 96 H20 Z" fill="#FFFFFF"/>
+            <path d="M96 14 C97 24 100 27 110 28 C100 29 97 32 96 42 C95 32 92 29 82 28 C92 27 95 24 96 14 Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text" translate="no">EliMira Builds</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#work" data-i18n="nav.work">Work</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="island-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic">
+          <span class="lang-option is-active" data-lang-opt="en" translate="no">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-opt="ar" lang="ar" translate="no">عربي</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <span class="menu-bars" aria-hidden="true">
+            <span class="menu-bar menu-bar-top"></span>
+            <span class="menu-bar menu-bar-bottom"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+    <div class="mobile-drawer-inner">
+      <p class="drawer-eyebrow" data-i18n="drawer.label">Navigation</p>
+      <ul class="drawer-links">
+        <li><a href="#work" class="drawer-link" data-i18n="nav.work">Work</a></li>
+        <li><a href="#services" class="drawer-link" data-i18n="nav.services">Services</a></li>
+        <li><a href="#contact" class="drawer-link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="drawer-foot">
+        <a class="drawer-email" href="mailto:elimirabuilds@gmail.com" dir="ltr" translate="no">elimirabuilds@gmail.com</a>
+        <p class="drawer-meta" data-i18n="footer.meta">Egypt · English &amp; Arabic</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal="hero">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Software studio · Egypt</span>
+        </p>
+        <h1 id="hero-title" data-i18n="hero.title">We build software for real work.</h1>
+        <p class="hero-summary" data-i18n="hero.summary">
+          EliMira Builds is a software studio led by Eli, working in English and Arabic. We build custom web apps, PostgreSQL backends, desktop POS software, and workflow automation tools.
+        </p>
+        <div class="hero-actions">
+          <a class="cta-pill cta-primary" href="#work">
+            <span class="cta-label" data-i18n="hero.ctaWork">See our work</span>
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="M12 5v14"/>
+                <path d="m18 13-6 6-6-6"/>
+              </svg>
+            </span>
+          </a>
+          <a class="cta-pill cta-secondary" href="#contact">
+            <span class="cta-label" data-i18n="hero.ctaContact">Start a project</span>
+            <span class="cta-circle cta-circle-muted" aria-hidden="true">
+              <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="M7 17 17 7"/>
+                <path d="M8 7h9v9"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="bezel-shell studio-card" aria-label="Studio details" id="studio-aside" data-reveal="hero" style="--reveal-delay: 110ms;">
+        <div class="bezel-core studio-core">
+          <div class="studio-head">
+            <span class="studio-kicker" data-i18n="studio.kicker">Studio profile</span>
+            <span class="studio-code" translate="no">ELM</span>
+          </div>
+          <div class="studio-brand-row">
+            <p class="studio-name" translate="no">EliMira Builds</p>
+            <span class="studio-status" aria-hidden="true"></span>
+          </div>
+          <dl class="studio-specs">
+            <div class="spec-row">
+              <dt data-i18n="studio.leadLabel">Lead</dt>
+              <dd data-i18n="studio.leadValue">Eli</dd>
+            </div>
+            <div class="spec-row">
+              <dt data-i18n="studio.baseLabel">Base</dt>
+              <dd data-i18n="studio.baseValue">Egypt</dd>
+            </div>
+            <div class="spec-row">
+              <dt data-i18n="studio.langLabel">Languages</dt>
+              <dd data-i18n="studio.langValue">English &amp; Arabic</dd>
+            </div>
+            <div class="spec-row">
+              <dt data-i18n="studio.focusLabel">Focus</dt>
+              <dd data-i18n="studio.focusValue">Web, Data, POS, Automation</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot eyebrow-dot-violet" aria-hidden="true"></span>
+            <span data-i18n="work.eyebrow">Selected work</span>
+          </p>
+          <h2 id="work-title" data-i18n="work.title">Projects linked to source.</h2>
+        </div>
+        <p class="section-intro" data-i18n="work.intro">
+          Three shipped codebases covering web platforms, desktop retail systems, and AI routing tools.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bezel-shell bento-wide" data-reveal>
+          <div class="bezel-core project-core project-wide-core">
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-index" translate="no">01</span>
+                <span class="project-kind" data-i18n="work.novara.kind">Web platform</span>
+              </div>
+              <h3 translate="no">Novara</h3>
+              <p class="project-desc" data-i18n="work.novara.desc">
+                Student project workspace, local hackathons, automated GitHub repo scoring, and a public leaderboard with dark and light themes plus Arabic and English RTL.
+              </p>
+              <ul class="stack-tags" aria-label="Novara stack" translate="no">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>Supabase</li>
+              </ul>
+              <div class="project-actions">
+                <a class="cta-pill cta-primary cta-compact" href="https://eli-mira.github.io/novara-platform/" target="_blank" rel="noopener noreferrer">
+                  <span class="cta-label" data-i18n="work.liveDemo">Live demo</span>
+                  <span class="cta-circle" aria-hidden="true">
+                    <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                      <path d="M7 17 17 7"/>
+                      <path d="M8 7h9v9"/>
+                    </svg>
+                  </span>
+                </a>
+                <a class="cta-pill cta-ghost cta-compact" href="https://github.com/Eli-Mira/novara-platform" target="_blank" rel="noopener noreferrer">
+                  <span class="cta-label" data-i18n="work.repo">Repository</span>
+                  <span class="cta-circle cta-circle-muted" aria-hidden="true">
+                    <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                      <path d="M7 17 17 7"/>
+                      <path d="M8 7h9v9"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="novara-preview" aria-hidden="true" dir="ltr">
+              <div class="preview-chrome">
+                <div class="preview-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="preview-title" translate="no">novara.workspace</span>
+                <div class="preview-badges">
+                  <span class="preview-pill">EN / عربي</span>
+                  <span class="preview-pill preview-pill-accent">RTL</span>
+                </div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-sidebar">
+                  <span class="preview-nav-item preview-nav-active">Workspace</span>
+                  <span class="preview-nav-item">Hackathons</span>
+                  <span class="preview-nav-item">Leaderboard</span>
+                </div>
+                <div class="preview-main">
+                  <div class="preview-panel">
+                    <div class="preview-panel-head">
+                      <span>GitHub repo scoring</span>
+                      <span class="preview-dot-crimson"></span>
+                    </div>
+                    <div class="preview-bars">
+                      <div class="preview-bar-row">
+                        <span>Structure</span>
+                        <span class="bar-track"><span class="bar-fill bar-a"></span></span>
+                      </div>
+                      <div class="preview-bar-row">
+                        <span>Tests</span>
+                        <span class="bar-track"><span class="bar-fill bar-b"></span></span>
+                      </div>
+                      <div class="preview-bar-row">
+                        <span>Docs</span>
+                        <span class="bar-track"><span class="bar-fill bar-c"></span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="preview-board">
+                    <div class="board-row">
+                      <span class="board-rank"></span>
+                      <span class="board-line board-line-lg"></span>
+                      <span class="board-tag"></span>
+                    </div>
+                    <div class="board-row">
+                      <span class="board-rank"></span>
+                      <span class="board-line board-line-md"></span>
+                      <span class="board-tag"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bezel-shell" data-reveal style="--reveal-delay: 80ms;">
+          <div class="bezel-core project-core">
+            <div class="project-meta">
+              <span class="project-index" translate="no">02</span>
+              <span class="project-kind" data-i18n="work.hearth.kind">Desktop application</span>
+            </div>
+            <div class="project-title-row">
+              <h3 translate="no">Hearth POS</h3>
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <rect x="3" y="4" width="18" height="12" rx="2"/>
+                  <path d="M8 20h8"/>
+                  <path d="M12 16v4"/>
+                  <path d="M7 9h4"/>
+                  <path d="M7 12h7"/>
+                </svg>
+              </span>
+            </div>
+            <p class="project-desc" data-i18n="work.hearth.desc">
+              Restaurant point-of-sale desktop application covering orders, checkout, kitchen display, and manager screens with Alembic migrations and i18n.
+            </p>
+            <ul class="stack-tags" aria-label="Hearth POS stack" translate="no">
+              <li>Python</li>
+              <li>PySide6</li>
+              <li>Alembic</li>
+            </ul>
+            <div class="project-actions">
+              <a class="cta-pill cta-ghost cta-compact" href="https://github.com/Eli-Mira/hearth-pos" target="_blank" rel="noopener noreferrer">
+                <span class="cta-label" data-i18n="work.repo">Repository</span>
+                <span class="cta-circle cta-circle-muted" aria-hidden="true">
+                  <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                    <path d="M7 17 17 7"/>
+                    <path d="M8 7h9v9"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="bezel-shell" data-reveal style="--reveal-delay: 140ms;">
+          <div class="bezel-core project-core">
+            <div class="project-meta">
+              <span class="project-index" translate="no">03</span>
+              <span class="project-kind" data-i18n="work.harness.kind">Router &amp; CLI</span>
+            </div>
+            <div class="project-title-row">
+              <h3 translate="no">HarnessXGate</h3>
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <path d="M4 6h6l2 6h8"/>
+                  <path d="M4 18h6l2-6"/>
+                  <circle cx="20" cy="12" r="2"/>
+                  <circle cx="4" cy="6" r="1.5"/>
+                  <circle cx="4" cy="18" r="1.5"/>
+                </svg>
+              </span>
+            </div>
+            <p class="project-desc" data-i18n="work.harness.desc">
+              Zero-dependency multi-engine AI router with automatic failover, live web dashboard, CLI, and MCP server.
+            </p>
+            <ul class="stack-tags" aria-label="HarnessXGate stack" translate="no">
+              <li>Python</li>
+              <li>CLI</li>
+              <li>Dashboard</li>
+              <li>MCP</li>
+            </ul>
+            <div class="project-actions">
+              <a class="cta-pill cta-ghost cta-compact" href="https://github.com/Eli-Mira/HarnessXGate" target="_blank" rel="noopener noreferrer">
+                <span class="cta-label" data-i18n="work.repo">Repository</span>
+                <span class="cta-circle cta-circle-muted" aria-hidden="true">
+                  <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                    <path d="M7 17 17 7"/>
+                    <path d="M8 7h9v9"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="services" aria-labelledby="services-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="services.eyebrow">Services</span>
+          </p>
+          <h2 id="services-title" data-i18n="services.title">What we build</h2>
+        </div>
+        <p class="section-intro" data-i18n="services.intro">
+          Focused software built directly with clients, from first schema to production rollout.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="bezel-shell" data-reveal>
+          <div class="bezel-core service-core">
+            <div class="service-top">
+              <span class="service-index" translate="no">01</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M3 9h18"/>
+                  <path d="M8 14h4"/>
+                  <path d="M8 17h8"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="services.s1.title">Custom websites &amp; bilingual (EN/AR) web apps</h3>
+            <p class="service-desc" data-i18n="services.s1.desc">
+              Responsive interfaces designed for both LTR and RTL reading flows, fast load times, and clean semantic markup.
+            </p>
+          </div>
+        </article>
+
+        <article class="bezel-shell" data-reveal style="--reveal-delay: 70ms;">
+          <div class="bezel-core service-core">
+            <div class="service-top">
+              <span class="service-index" translate="no">02</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <ellipse cx="12" cy="6" rx="7" ry="3"/>
+                  <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/>
+                  <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="services.s2.title">Secure backends &amp; PostgreSQL databases</h3>
+            <p class="service-desc" data-i18n="services.s2.desc">
+              Normalized schemas, migration history, role-based access control, and predictable APIs your team can maintain.
+            </p>
+          </div>
+        </article>
+
+        <article class="bezel-shell" data-reveal style="--reveal-delay: 140ms;">
+          <div class="bezel-core service-core">
+            <div class="service-top">
+              <span class="service-index" translate="no">03</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <path d="M4 7h16"/>
+                  <path d="M6 4h12l2 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7l2-3Z"/>
+                  <path d="M9 12h6"/>
+                  <path d="M9 16h3"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="services.s3.title">POS, inventory &amp; ERP-lite business systems</h3>
+            <p class="service-desc" data-i18n="services.s3.desc">
+              Order workflows, stock tracking, receipts, and daily reporting built around how your business operates.
+            </p>
+          </div>
+        </article>
+
+        <article class="bezel-shell" data-reveal style="--reveal-delay: 210ms;">
+          <div class="bezel-core service-core">
+            <div class="service-top">
+              <span class="service-index" translate="no">04</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                  <path d="M8 9l3 3-3 3"/>
+                  <path d="M13 15h4"/>
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="services.s4.title">Workflow &amp; AI automation tools</h3>
+            <p class="service-desc" data-i18n="services.s4.desc">
+              CLI utilities, local dashboards, and multi-model routing pipelines that remove repetitive manual steps.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="bezel-shell contact-shell" data-reveal>
+        <div class="bezel-core contact-core">
+          <div class="contact-copy-col">
+            <p class="eyebrow">
+              <span class="eyebrow-dot eyebrow-dot-violet" aria-hidden="true"></span>
+              <span data-i18n="contact.eyebrow">Contact</span>
+            </p>
+            <h2 id="contact-title" data-i18n="contact.title">Have a project in mind?</h2>
+            <p class="contact-summary" data-i18n="contact.summary">
+              Send a short note about what you are building, your timeline, and whether you need English, Arabic, or both.
+            </p>
+          </div>
+
+          <div class="contact-actions-col">
+            <div class="email-panel">
+              <span class="email-label" data-i18n="contact.emailLabel">Direct email</span>
+              <div class="email-row">
+                <a class="email-link" href="mailto:elimirabuilds@gmail.com" dir="ltr" translate="no">elimirabuilds@gmail.com</a>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-email="elimirabuilds@gmail.com" aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="copy-email-label" data-i18n="contact.copy">Copy email</span>
+                </button>
+              </div>
+              <span class="sr-only" id="copy-status" aria-live="polite"></span>
+            </div>
+
+            <div class="social-row">
+              <span class="social-label" data-i18n="contact.channels">Links</span>
+              <ul class="social-links">
+                <li>
+                  <a href="https://github.com/Eli-Mira" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                      <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+                    </svg>
+                    <span translate="no">GitHub</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://instagram.com/elimirabuilds" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5"/>
+                      <circle cx="12" cy="12" r="4"/>
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span translate="no">Instagram</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.tiktok.com/@elimirabuilds" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                    <span translate="no">TikTok</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://facebook.com/elimirabuilds" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                    <span translate="no">Facebook</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#top">
+        <span translate="no">EliMira Builds</span>
+        <span class="footer-code" translate="no">ELM</span>
+      </a>
+      <p class="footer-meta" data-i18n="footer.meta">Egypt · English &amp; Arabic</p>
+      <a class="back-top" href="#top">
+        <span data-i18n="footer.top">Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+          <path d="M12 19V5"/>
+          <path d="m6 11 6-6 6 6"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+</body>
 </html>
