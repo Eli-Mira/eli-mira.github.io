@@ -39,10 +39,10 @@
         'Student project workspace, local hackathons, automated GitHub repo scoring, and a public leaderboard with dark and light themes plus Arabic and English RTL.',
       'work.hearth.kind': 'Desktop application',
       'work.hearth.desc':
-        'Restaurant point-of-sale desktop application covering orders, checkout, kitchen display, and manager screens with Alembic migrations and i18n.',
+        'Desktop restaurant POS with Argon2 PIN login, floor-plan ordering, split checkout, kitchen display, and SQLite/Alembic persistence.',
       'work.harness.kind': 'Router & CLI',
       'work.harness.desc':
-        'Zero-dependency multi-engine AI router with automatic failover, live web dashboard, CLI, and MCP server.',
+        'Zero-dependency Python multi-engine router with cooldown-aware failover, a local web dashboard, CLI, and stdio MCP server.',
       'services.eyebrow': 'Services',
       'services.title': 'What we build',
       'services.intro':
@@ -114,10 +114,10 @@
         'مساحة عمل لمشاريع الطلاب والهاكاثونات المحلية، تشمل تقييم مستودعات GitHub تلقائياً ولوحة ترتيب عامة، مع الوضع الداكن والفاتح ودعم العربية RTL والإنجليزية.',
       'work.hearth.kind': 'تطبيق سطح مكتب',
       'work.hearth.desc':
-        'تطبيق نقاط بيع للمطاعم يغطي الطلبات، والدفع، وشاشة المطبخ، وشاشات الإدارة، مع ترحيلات قواعد البيانات عبر Alembic ودعم تعدد اللغات.',
+        'تطبيق نقاط بيع للمطاعم يضم تسجيل دخول برمز PIN عبر Argon2، وإدارة الطاولات والطلبات، وتقسيم الفواتير، وشاشة المطبخ، مع SQLite وAlembic.',
       'work.harness.kind': 'موجه وأداة سطر أوامر',
       'work.harness.desc':
-        'موجه ذكاء اصطناعي متعدد المحركات دون اعتماديات خارجية، مع تبديل تلقائي عند التعطل، ولوحة تحكم ويب حية، وأداة سطر أوامر، وخادم MCP.',
+        'موجه نماذج متعدد المحركات بلغة Python دون اعتماديات خارجية، مع تبديل تلقائي ذكي، ولوحة تحكم محلية، وأداة CLI، وخادم MCP.',
       'services.eyebrow': 'الخدمات',
       'services.title': 'ما نبنيه',
       'services.intro':
@@ -271,8 +271,7 @@
     const helper = document.createElement('textarea');
     helper.value = email;
     helper.setAttribute('readonly', '');
-    helper.style.position = 'fixed';
-    helper.style.opacity = '0';
+    helper.className = 'sr-only';
     document.body.appendChild(helper);
     helper.select();
     const ok = document.execCommand('copy');

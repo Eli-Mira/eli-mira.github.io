@@ -5,9 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06060A">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="EliMira Builds is a software studio led by Eli in Egypt. We build custom web apps, PostgreSQL backends, desktop POS software, and workflow automation tools.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta name="description" content="EliMira Builds is a software studio in Egypt led by Eli. We build custom web apps, PostgreSQL backends, POS and ERP systems, and automation tools in English and Arabic.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EliMira Builds">
+  <meta property="og:title" content="EliMira Builds · Software Studio">
+  <meta property="og:description" content="Software studio in Egypt building websites, POS and ERP systems, secure backends, and automation tools in English and Arabic.">
+  <meta property="og:url" content="https://eli-mira.github.io/">
+  <meta property="og:image" content="https://eli-mira.github.io/assets/elimira-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EliMira Builds official studio logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EliMira Builds · Software Studio">
+  <meta name="twitter:description" content="Websites, POS and ERP systems, secure backends, and automation tools in English and Arabic.">
+  <meta name="twitter:image" content="https://eli-mira.github.io/assets/elimira-og.jpg">
   <title>EliMira Builds · Software Studio</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://eli-mira.github.io/">
+  <link rel="icon" href="./assets/elimira-logo-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./assets/elimira-logo-180.png" sizes="180x180">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,12 +43,7 @@
     <nav class="island-nav" id="primary-nav" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="EliMira Builds home" id="brand-link">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none" width="24" height="24">
-            <path d="M20 26 H86 L74 44 H20 Z" fill="#FFFFFF"/>
-            <path d="M20 52 H70 L58 70 H20 Z" fill="#FFFFFF"/>
-            <path d="M20 78 H98 L86 96 H20 Z" fill="#FFFFFF"/>
-            <path d="M96 14 C97 24 100 27 110 28 C100 29 97 32 96 42 C95 32 92 29 82 28 C92 27 95 24 96 14 Z" fill="#FFFFFF"/>
-          </svg>
+          <img class="brand-logo" src="./assets/elimira-logo-64.png" alt="" width="30" height="30" decoding="async">
         </span>
         <span class="brand-text" translate="no">EliMira Builds</span>
       </a>
@@ -107,8 +119,11 @@
         </div>
       </div>
 
-      <aside class="bezel-shell studio-card" aria-label="Studio details" id="studio-aside" data-reveal="hero" style="--reveal-delay: 110ms;">
+      <aside class="bezel-shell studio-card delay-110" aria-label="Studio details" id="studio-aside" data-reveal="hero">
         <div class="bezel-core studio-core">
+          <div class="studio-logo-frame">
+            <img class="studio-logo-img" src="./assets/elimira-logo-512.webp" alt="EliMira Builds official logo" width="512" height="512" fetchpriority="high" decoding="async">
+          </div>
           <div class="studio-head">
             <span class="studio-kicker" data-i18n="studio.kicker">Studio profile</span>
             <span class="studio-code" translate="no">ELM</span>
@@ -249,7 +264,7 @@
           </div>
         </article>
 
-        <article class="bezel-shell" data-reveal style="--reveal-delay: 80ms;">
+        <article class="bezel-shell delay-80" data-reveal>
           <div class="bezel-core project-core">
             <div class="project-meta">
               <span class="project-index" translate="no">02</span>
@@ -268,7 +283,7 @@
               </span>
             </div>
             <p class="project-desc" data-i18n="work.hearth.desc">
-              Restaurant point-of-sale desktop application covering orders, checkout, kitchen display, and manager screens with Alembic migrations and i18n.
+              Desktop restaurant POS with Argon2 PIN login, floor-plan ordering, split checkout, kitchen display, and SQLite/Alembic persistence.
             </p>
             <ul class="stack-tags" aria-label="Hearth POS stack" translate="no">
               <li>Python</li>
@@ -289,7 +304,7 @@
           </div>
         </article>
 
-        <article class="bezel-shell" data-reveal style="--reveal-delay: 140ms;">
+        <article class="bezel-shell delay-140" data-reveal>
           <div class="bezel-core project-core">
             <div class="project-meta">
               <span class="project-index" translate="no">03</span>
@@ -308,7 +323,7 @@
               </span>
             </div>
             <p class="project-desc" data-i18n="work.harness.desc">
-              Zero-dependency multi-engine AI router with automatic failover, live web dashboard, CLI, and MCP server.
+              Zero-dependency Python multi-engine router with cooldown-aware failover, a local web dashboard, CLI, and stdio MCP server.
             </p>
             <ul class="stack-tags" aria-label="HarnessXGate stack" translate="no">
               <li>Python</li>
@@ -367,7 +382,7 @@
           </div>
         </article>
 
-        <article class="bezel-shell" data-reveal style="--reveal-delay: 70ms;">
+        <article class="bezel-shell delay-70" data-reveal>
           <div class="bezel-core service-core">
             <div class="service-top">
               <span class="service-index" translate="no">02</span>
@@ -386,7 +401,7 @@
           </div>
         </article>
 
-        <article class="bezel-shell" data-reveal style="--reveal-delay: 140ms;">
+        <article class="bezel-shell delay-140" data-reveal>
           <div class="bezel-core service-core">
             <div class="service-top">
               <span class="service-index" translate="no">03</span>
@@ -406,7 +421,7 @@
           </div>
         </article>
 
-        <article class="bezel-shell" data-reveal style="--reveal-delay: 210ms;">
+        <article class="bezel-shell delay-210" data-reveal>
           <div class="bezel-core service-core">
             <div class="service-top">
               <span class="service-index" translate="no">04</span>
@@ -486,6 +501,14 @@
                     <span translate="no">TikTok</span>
                   </a>
                 </li>
+                <li>
+                  <a href="https://wa.me/201062772715" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span translate="no">WhatsApp</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -497,6 +520,7 @@
   <footer class="site-footer wrap">
     <div class="footer-inner">
       <a class="footer-brand" href="#top">
+        <img class="footer-logo" src="./assets/elimira-logo-64.png" alt="" width="24" height="24" loading="lazy" decoding="async">
         <span translate="no">EliMira Builds</span>
         <span class="footer-code" translate="no">ELM</span>
       </a>
