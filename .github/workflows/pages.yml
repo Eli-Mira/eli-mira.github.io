@@ -28,7 +28,7 @@ jobs:
           test -s favicon.svg
           test -s assets/elimira-logo-64.png
           test -s assets/elimira-logo-180.png
-          test -s assets/elimira-logo-512.webp
+          test -s assets/elimira-banner.webp
           test -s assets/elimira-og.jpg
           mkdir -p dist
           cp index.html styles.css main.js favicon.svg dist/

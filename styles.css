@@ -706,7 +706,7 @@ html[dir="rtl"] .icon-directional {
 .studio-logo-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
   margin-bottom: 18px;
   border-radius: 14px;
   overflow: hidden;
