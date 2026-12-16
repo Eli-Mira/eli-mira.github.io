@@ -26,8 +26,13 @@ jobs:
           test -s styles.css
           test -s main.js
           test -s favicon.svg
+          test -s assets/elimira-logo-64.png
+          test -s assets/elimira-logo-180.png
+          test -s assets/elimira-logo-512.webp
+          test -s assets/elimira-og.jpg
           mkdir -p dist
           cp index.html styles.css main.js favicon.svg dist/
+          cp -r assets dist/
           touch dist/.nojekyll
       - name: Setup Pages
         uses: actions/configure-pages@v5
