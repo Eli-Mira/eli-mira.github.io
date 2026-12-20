@@ -24,6 +24,22 @@ test('the policy allows the font, image and connection sources the site uses', (
   assert.match(policy, /font-src[^;]*'self'/);
   assert.match(policy, /img-src[^;]*'self'/);
   assert.match(policy, /connect-src[^;]*'self'/);
+  // The page loads Google Fonts: its stylesheet and its font files.
+  assert.match(policy, /style-src[^;]*https:\/\/fonts\.googleapis\.com/);
+  assert.match(policy, /font-src[^;]*https:\/\/fonts\.gstatic\.com/);
+});
+
+test('the page delivers the policy this file defines', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const delivered = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
+  assert.ok(delivered, 'index.html has no content security policy meta tag');
+  const expected = POLICY.replace('%SCRIPT_HASHES%', '')
+    .split(';')
+    .map(directive => directive.trim().replace(/\s+/g, ' '))
+    .filter(Boolean)
+    .join('; ');
+  assert.equal(delivered.trim(), expected,
+    'The delivered policy and scripts/policy.mjs disagree, so one of them is a claim nobody checked');
 });
 
 test('the headers go with it', () => {

@@ -12,9 +12,10 @@
 export const POLICY = [
   "default-src 'none'",
   "script-src 'self' %SCRIPT_HASHES%",
-  "style-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "style-src-attr 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self'",
+  "font-src 'self' https://fonts.gstatic.com",
   "connect-src 'self'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

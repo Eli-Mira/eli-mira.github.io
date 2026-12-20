@@ -1,4 +1,4 @@
 @echo off
 echo === Installing eli-mira.github.io ===
-npm install
+npm ci
 echo Done. Run: npm run dev

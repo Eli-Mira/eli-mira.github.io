@@ -34,8 +34,9 @@ test('the built page carries the policy as a meta tag', options, () => {
 test('the policy allows every inline script that is really in the page', options, () => {
   const policy = delivered();
   const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
-  assert.ok(inline.length > 0, 'The page should have the inline failsafe script');
 
+  // The static page ships no inline script, so an empty list is the good
+  // case. Any inline script that does appear has to be hashed into the policy.
   for (const [, body] of inline) {
     const digest = crypto.createHash('sha256').update(body, 'utf8').digest('base64');
     assert.ok(

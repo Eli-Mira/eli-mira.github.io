@@ -1,5 +1,5 @@
 #!/bin/bash
 set -e
 echo "=== Installing eli-mira.github.io ==="
-npm install
+npm ci
 echo "Done. Run: npm run dev"

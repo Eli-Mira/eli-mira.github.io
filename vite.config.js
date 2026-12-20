@@ -36,6 +36,10 @@ function siteFiles() {
         policy = POLICY.replace('%SCRIPT_HASHES%', hashes.join(' '));
         return html
           .replace('%ROBOTS%', robots)
+          // The static page carries its own robots meta so the deployed
+          // copy is complete without a build. The reference build still
+          // overrides it, so robots.txt and the page cannot disagree.
+          .replace(/(<meta name="robots" content=")[^"]*(")/, `$1${robots}$2`)
           .replace('%POLICY%', policy);
       },
     },
