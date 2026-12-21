@@ -18,7 +18,7 @@ export const origin = {
   story: [
     'I got into programming because I was translating English-Arabic legal documents on Khamsat to pay for a laptop, and I needed a faster way to rename files. My first script was twenty lines of Python and it worked the first time. I kept building after that.',
     'I am a computer science student at Culture & Science City, in 6th of October City, Egypt, and I split my time between coursework and projects that try to write themselves. I take Python and data engineering work on Mostaql when the server bills need covering, and the projects are how I learn: gesture control, agent pipelines, a tracker that keeps its own state legible, a game I built to understand game loops and real-time input. The machine is an ASUS TUF A16 I call Mira.',
-    'I have been diagnosed with ADHD and depression, and I take medication for both. It means I work in intense bursts and then need to step away. The work comes out better for it, but the rhythm is uneven, and I have stopped pretending otherwise.',
+    'I work in intense bursts and then need to step away. The work comes out better for it, but the rhythm is uneven, and I have stopped pretending otherwise.',
     'I want to get to the point where my systems pay for themselves before I graduate. This site shows what is shipped, not what is planned.',
   ],
   focus: [
@@ -46,7 +46,7 @@ export const origin = {
 export const contact = [
   { id: 'github', label: 'GitHub', value: 'Eli-Mira', href: 'https://github.com/Eli-Mira', detail: 'Three public repositories, including the sanitized intel tracker source.' },
   { id: 'linkedin', label: 'LinkedIn', value: 'eli-mira', href: 'https://linkedin.com/in/eli-mira', detail: 'Professional profile linked from the public GitHub profile.' },
-  { id: 'email', label: 'Email', value: '3emad2lden@gmail.com', href: 'mailto:3emad2lden@gmail.com', detail: 'Direct route for collaboration and review requests.' },
+  { id: 'email', label: 'Email', value: 'elimirabuilds@gmail.com', href: 'mailto:elimirabuilds@gmail.com', detail: 'Direct route for collaboration and review requests.' },
 ];
 
 export const contactNote = 'A résumé is not published yet. The public repositories are the fastest way to see the work itself.';

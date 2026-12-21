@@ -12,7 +12,7 @@ const PUBLIC_LINK_ALLOWLIST = [
   'https://github.com/Eli-Mira',
   'https://github.com/Eli-Mira/EliLain-Intel-Public',
   'https://linkedin.com/in/eli-mira',
-  'mailto:3emad2lden@gmail.com',
+  'mailto:elimirabuilds@gmail.com',
 ];
 
 test('Project archive contains every reviewed project with a unique id', () => {
