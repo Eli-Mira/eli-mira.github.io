@@ -206,6 +206,7 @@ export function createDepthField(canvas, { motion }) {
     const width = Math.max(1, Math.round(state.width * ratio));
     const height = Math.max(1, Math.round(state.height * ratio));
     if (canvas.width !== width || canvas.height !== height) {
+      renderer.setPixelRatio(ratio);
       renderer.setSize(state.width, state.height, false);
     }
     draw();
@@ -263,17 +264,32 @@ export function createDepthField(canvas, { motion }) {
     state.progress = MathUtils.clamp(-rect.top / Math.max(1, rect.height), 0, 1);
   }
 
+  // Pointer reads and writes are coalesced into one frame, so a fast pointer
+  // cannot force a layout read per event.
+  let pendingPointer = null;
+  let pointerFrame = 0;
+
+  function applyPointer() {
+    pointerFrame = 0;
+    if (!pendingPointer) return;
+    const { x: clientX, y: clientY } = pendingPointer;
+    pendingPointer = null;
+    const rect = canvas.getBoundingClientRect();
+    state.pointer.x = MathUtils.clamp(((clientX - rect.left) / rect.width - 0.42) / 0.3, -1, 1);
+    state.pointer.y = MathUtils.clamp(((clientY - rect.top) / rect.height - 0.5) / 0.32, -1, 1);
+  }
+
   function move(event) {
     const { reduced, paused } = motion.get();
     if (event.pointerType !== 'mouse' || paused || reduced) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = MathUtils.clamp(((event.clientX - rect.left) / rect.width - 0.42) / 0.3, -1, 1);
-    const y = MathUtils.clamp(((event.clientY - rect.top) / rect.height - 0.5) / 0.32, -1, 1);
-    state.pointer.x = x;
-    state.pointer.y = y;
+    pendingPointer = { x: event.clientX, y: event.clientY };
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(applyPointer);
   }
 
   function leave() {
+    pendingPointer = null;
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
     state.pointer.x = 0;
     state.pointer.y = 0;
   }
@@ -299,6 +315,7 @@ export function createDepthField(canvas, { motion }) {
     syncLoop,
     destroy() {
       cancelAnimationFrame(state.frame);
+      cancelAnimationFrame(pointerFrame);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', syncLoop);

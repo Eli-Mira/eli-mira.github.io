@@ -50,7 +50,7 @@ export default function Home() {
   return <div className="site" data-motion={motion.paused ? 'paused' : 'running'}>
     <a className="skip" href="#main">Skip to content</a>
     <Navigation paused={motion.paused} reduced={motion.reduced} onMotionToggle={motion.toggle} />
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <section className="hero" id="initialize" aria-labelledby="hero-title">
         <div className="hero-art" data-hero-art>
           <div className="impact-field" />

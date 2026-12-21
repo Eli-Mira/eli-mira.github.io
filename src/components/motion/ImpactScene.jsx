@@ -41,18 +41,32 @@ export default function ImpactScene() {
       });
 
     // The figure and the slash shift with the pointer, so the whole poster
-    // reads as one object rather than a flat collage.
+    // reads as one object rather than a flat collage. Layout reads and style
+    // writes are coalesced into one frame no matter how fast the pointer fires.
     const hero = canvas.closest('.hero');
-    function move(event) {
-      const { reduced, paused } = getMotionState();
-      if (event.pointerType !== 'mouse' || paused || reduced) return;
+    let pendingPointer = null;
+    let pointerFrame = 0;
+    function applyPointer() {
+      pointerFrame = 0;
+      if (!pendingPointer) return;
+      const { x: clientX, y: clientY } = pendingPointer;
+      pendingPointer = null;
       const rect = hero.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.42) / 0.3));
-      const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) / 0.32));
+      const x = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.42) / 0.3));
+      const y = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) / 0.32));
       hero.style.setProperty('--dx', x.toFixed(3));
       hero.style.setProperty('--dy', y.toFixed(3));
     }
+    function move(event) {
+      const { reduced, paused } = getMotionState();
+      if (event.pointerType !== 'mouse' || paused || reduced) return;
+      pendingPointer = { x: event.clientX, y: event.clientY };
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(applyPointer);
+    }
     function leave() {
+      pendingPointer = null;
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
       hero.style.setProperty('--dx', '0');
       hero.style.setProperty('--dy', '0');
     }
@@ -70,6 +84,7 @@ export default function ImpactScene() {
     return () => {
       active = false;
       unsubscribe();
+      cancelAnimationFrame(pointerFrame);
       hero.removeEventListener('pointermove', move);
       hero.removeEventListener('pointerleave', leave);
       field?.destroy();

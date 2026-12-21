@@ -62,7 +62,8 @@ export function startMotion({ reduced = false } = {}) {
   });
 
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  const tick = (time) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
   // Reveal targets that have not fired yet. Pausing finishes them rather than
@@ -205,6 +206,8 @@ export function startMotion({ reduced = false } = {}) {
     },
     destroy() {
       window.removeEventListener('load', refresh);
+      gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
       context.revert();
       releaseHiddenContent();
       registerScrollController(null);

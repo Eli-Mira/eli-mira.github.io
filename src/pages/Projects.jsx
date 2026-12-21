@@ -16,7 +16,7 @@ export default function Projects() {
     event.preventDefault();
     const id = portfolioProjects[targets[event.key]].id;
     setSelected(id);
-    document.getElementById(`project-tab-${id}`).focus();
+    document.getElementById(`project-tab-${id}`)?.focus();
   }
 
   return <section className="content projects-section" id="projects" aria-labelledby="projects-title" data-reveal data-reveal-style="slide">

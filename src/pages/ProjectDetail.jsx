@@ -1,5 +1,7 @@
 export default function ProjectDetail({ project }) {
-  if (!project) return null;
+  if (!project) return <article className="project-detail" role="tabpanel" id="project-panel" tabIndex={0}>
+    <p className="project-summary">Select a project to read its details.</p>
+  </article>;
   return <article className="project-detail" role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${project.id}`} tabIndex={0}>
     <p className="status">{project.status}</p>
     <h3>{project.name}</h3>

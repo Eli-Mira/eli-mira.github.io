@@ -145,6 +145,7 @@ export function createSignalGraph(canvas, { motion, onHover }) {
     const width = Math.max(1, Math.round(state.width * ratio));
     const height = Math.max(1, Math.round(state.height * ratio));
     if (canvas.width !== width || canvas.height !== height) {
+      renderer.setPixelRatio(ratio);
       renderer.setSize(state.width, state.height, false);
     }
     camera.aspect = state.width / state.height;

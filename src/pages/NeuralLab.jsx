@@ -46,9 +46,11 @@ export default function NeuralLab() {
         </LabErrorBoundary>
 
         <p className="detail-label">Signal graph</p>
-        <Suspense fallback={<p className="lab-loading" role="status">Loading the signal graph...</p>}>
-          <SignalGraph />
-        </Suspense>
+        <LabErrorBoundary>
+          <Suspense fallback={<p className="lab-loading" role="status">Loading the signal graph...</p>}>
+            <SignalGraph />
+          </Suspense>
+        </LabErrorBoundary>
 
         <p className="detail-label">This page's own stack</p>
         <ul className="source-list">
