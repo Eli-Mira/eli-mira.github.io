@@ -60,6 +60,8 @@ export default function ImpactScene() {
     function move(event) {
       const { reduced, paused } = getMotionState();
       if (event.pointerType !== 'mouse' || paused || reduced) return;
+      // The depth field listens on the canvas itself and owns those moves.
+      if (event.target === canvas) return;
       pendingPointer = { x: event.clientX, y: event.clientY };
       if (!pointerFrame) pointerFrame = requestAnimationFrame(applyPointer);
     }

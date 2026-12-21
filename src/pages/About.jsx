@@ -7,7 +7,7 @@ export default function About() {
       <h2 id="origin-title">Eli, behind the work.</h2>
       <p className="origin-role">{origin.role}</p>
       <div className="origin-story">
-        {origin.story.map(paragraph => <p key={paragraph.slice(0, 24)}>{paragraph}</p>)}
+        {origin.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
     </div>
     <div data-reveal-item>

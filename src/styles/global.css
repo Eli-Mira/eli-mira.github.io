@@ -718,6 +718,11 @@ html.reveal-pending [data-reveal-item] { opacity: 0; }
 .site[data-motion='paused'] *::before,
 .site[data-motion='paused'] *::after { animation-play-state: paused !important; }
 .site[data-motion='paused'] .hero-art * { transition: none; }
+.site[data-motion='paused'] [data-hero-line],
+.site[data-motion='paused'] [data-hero-meta],
+.site[data-motion='paused'] [data-hero-intro],
+.site[data-motion='paused'] [data-hero-action],
+.site[data-motion='paused'] [data-hero-badge] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 .site[data-motion='paused'] [data-reveal-item] { opacity: 1 !important; transform: none !important; }
 
 @media (max-width: 1100px) {

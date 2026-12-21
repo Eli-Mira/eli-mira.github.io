@@ -1,7 +1,14 @@
+import { safeHref } from '../data/links.js';
+
 export default function ProjectDetail({ project }) {
-  if (!project) return <article className="project-detail" role="tabpanel" id="project-panel" tabIndex={0}>
+  if (!project) return <article className="project-detail" role="tabpanel" id="project-panel" aria-label="Project details" tabIndex={0}>
     <p className="project-summary">Select a project to read its details.</p>
   </article>;
+
+  const links = (project.links ?? [])
+    .map(link => ({ ...link, href: safeHref(link.href) }))
+    .filter(link => link.href);
+
   return <article className="project-detail" role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${project.id}`} tabIndex={0}>
     <p className="status">{project.status}</p>
     <h3>{project.name}</h3>
@@ -30,7 +37,7 @@ export default function ProjectDetail({ project }) {
       <ul className="challenge-list">{project.challenges.map(challenge => <li key={challenge}>{challenge}</li>)}</ul>
     </> : null}
 
-    {project.links?.length ? <div className="project-links">{project.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div> : null}
+    {links.length ? <div className="project-links">{links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div> : null}
 
     <p className="disclosure">{project.boundary}</p>
     <p className="evidence-line">{project.evidence}</p>

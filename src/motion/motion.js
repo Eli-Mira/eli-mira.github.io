@@ -70,6 +70,9 @@ export function startMotion({ reduced = false } = {}) {
   // freezing them, so a section can never be left stranded at zero opacity.
   const pending = new Set();
 
+  // The hero sequence is kept so pausing can finish it outright.
+  let heroSequence = null;
+
   /**
    * Hides the targets and shows them again when the trigger comes into view.
    *
@@ -118,6 +121,7 @@ export function startMotion({ reduced = false } = {}) {
         const targets = gsap.utils.toArray(selector);
         if (targets.length) sequence.from(targets, vars, `<${position}`);
       }
+      heroSequence = sequence;
     }
 
     // Section reveals
@@ -199,10 +203,14 @@ export function startMotion({ reduced = false } = {}) {
   return {
     refresh,
     setPaused(paused) {
-      // Ambient motion stops. Scroll-linked entrances are allowed to finish so
-      // that pausing never strands content at zero opacity.
+      // Ambient motion stops. Scroll-linked entrances and the hero sequence
+      // are finished rather than frozen, so pausing never strands content at
+      // zero opacity.
       gsap.globalTimeline.timeScale(paused ? 0.001 : 1);
-      if (paused) pending.forEach(show);
+      if (paused) {
+        heroSequence?.progress(1);
+        pending.forEach(show);
+      }
     },
     destroy() {
       window.removeEventListener('load', refresh);

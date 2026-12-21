@@ -63,7 +63,7 @@ export default function SignalGraph() {
       </span>
       {activeNode
         ? <p className="signal-active" role="status">{activeNode.label} — {activeLinks.length} connected {activeLinks.length === 1 ? 'node' : 'nodes'}.</p>
-        : <p className="signal-active">Hover or focus a node to see what it connects to.</p>}
+        : <p className="signal-active">Hover a node to see what it connects to.</p>}
     </figcaption>
     <ul className="signal-list">
       {graph.projects.map(project => <li key={project.id}>

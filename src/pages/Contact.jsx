@@ -1,4 +1,5 @@
 import { contact, contactNote } from '../data/origin.js';
+import { safeHref } from '../data/links.js';
 
 export default function Contact() {
   return <footer className="footer" id="transmission" aria-labelledby="transmission-title" data-reveal>
@@ -11,13 +12,18 @@ export default function Contact() {
       </div>
       <div data-reveal-item>
         <ul className="contact-list">
-          {contact.map(channel => <li key={channel.id}>
-            <b>{channel.label}</b>
-            <span>
-              <a href={channel.href} {...(channel.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{channel.value} ↗</a>
-              <br />{channel.detail}
-            </span>
-          </li>)}
+          {contact.map(channel => {
+            const href = safeHref(channel.href);
+            return <li key={channel.id}>
+              <b>{channel.label}</b>
+              <span>
+                {href
+                  ? <a href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{channel.value} ↗</a>
+                  : channel.value}
+                <br />{channel.detail}
+              </span>
+            </li>;
+          })}
         </ul>
       </div>
     </div>
