@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#05050A">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <meta name="description" content="EliMira Builds is a software studio in Egypt led by Eli. We build custom web apps, PostgreSQL backends, POS and ERP systems, and automation tools in English and Arabic.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EliMira Builds">
@@ -28,14 +28,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261216v4">
-  <script src="./main.js?v=20261216v4" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261226v5">
+  <script src="./main.js?v=20261226v5" defer></script>
 </head>
 <body id="top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <div class="aurora-layer" aria-hidden="true">
     <div class="aurora-halftone"></div>
+    <canvas id="ambient-field" class="ambient-field"></canvas>
     <div class="aurora-orb aurora-violet"></div>
     <div class="aurora-orb aurora-cyan"></div>
     <div class="aurora-orb aurora-emerald"></div>
@@ -57,6 +59,11 @@
       </ul>
 
       <div class="island-actions">
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open command palette (Ctrl+K)" aria-haspopup="dialog">
+          <span class="cmd-trigger-glyph" aria-hidden="true">&gt;_</span>
+          <kbd translate="no">Ctrl K</kbd>
+        </button>
+
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language to Arabic">
           <span class="lang-option is-active" data-lang-opt="en" translate="no">EN</span>
           <span class="lang-sep" aria-hidden="true">/</span>
@@ -119,12 +126,66 @@
             </span>
           </a>
         </div>
+
+        <dl class="hero-telemetry" aria-label="Engineering standards">
+          <div class="telemetry-item">
+            <dt translate="no">60fps</dt>
+            <dd data-i18n="hero.stat1">Composite motion</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt translate="no">EN / عربي</dt>
+            <dd data-i18n="hero.stat2">Native RTL parity</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt translate="no">CSP</dt>
+            <dd data-i18n="hero.stat3">Strict zero-inline policy</dd>
+          </div>
+        </dl>
       </div>
 
       <aside class="bezel-shell studio-card delay-110" aria-label="Studio details" id="studio-aside" data-reveal="hero">
         <div class="bezel-core studio-core">
-          <div class="studio-logo-frame">
-            <img class="studio-logo-img" src="./assets/elimira-banner.webp" alt="EliMira Builds official studio banner" width="1024" height="439" fetchpriority="high" decoding="async">
+          <div class="studio-video-stage" dir="ltr">
+            <video
+              id="studio-video"
+              class="studio-video"
+              src="./media/elimira-demo.mp4"
+              poster="./media/elimira-demo-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="EliMira Dev 5-second interactive studio reel"
+            ></video>
+            <div class="studio-video-hud">
+              <span class="video-live-pill">
+                <span class="video-live-dot" aria-hidden="true"></span>
+                <span data-i18n="studio.reelBadge">LIVE · 5S REEL</span>
+              </span>
+              <div class="video-controls">
+                <button type="button" class="video-ctrl-btn" id="studio-mute-btn" aria-pressed="false" aria-label="Unmute studio reel">
+                  <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                    <path d="m22 9-6 6"/>
+                    <path d="m16 9 6 6"/>
+                  </svg>
+                  <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                </button>
+                <button type="button" class="video-ctrl-btn" id="studio-expand-btn" aria-label="Watch full 9:16 studio reel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+                    <path d="M15 3h6v6"/>
+                    <path d="M9 21H3v-6"/>
+                    <path d="m21 3-7 7"/>
+                    <path d="m3 21 7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="studio-head">
             <span class="studio-kicker" data-i18n="studio.kicker">Studio profile</span>
@@ -287,6 +348,20 @@
             <p class="project-desc" data-i18n="work.hearth.desc">
               Desktop restaurant POS with Argon2 PIN login, floor-plan ordering, split checkout, kitchen display, and SQLite/Alembic persistence.
             </p>
+            <div class="kds-mini" aria-hidden="true" dir="ltr">
+              <div class="kds-head">
+                <span class="kds-ticket" translate="no">KDS · #104</span>
+                <span class="kds-badge">PREP · 02:14</span>
+              </div>
+              <div class="kds-rows">
+                <div class="kds-row"><span>2× Espresso Tonic</span><span class="kds-price">190 EGP</span></div>
+                <div class="kds-row"><span>1× Chicken Pesto Sourdough</span><span class="kds-price">295 EGP</span></div>
+              </div>
+              <div class="kds-foot">
+                <span class="kds-chip">Argon2 PIN</span>
+                <span class="kds-total">485 EGP</span>
+              </div>
+            </div>
             <ul class="stack-tags" aria-label="Hearth POS stack" translate="no">
               <li>Python</li>
               <li>PySide6</li>
@@ -327,6 +402,20 @@
             <p class="project-desc" data-i18n="work.harness.desc">
               Zero-dependency Python multi-engine router with cooldown-aware failover, a local web dashboard, CLI, and stdio MCP server.
             </p>
+            <div class="router-sim" dir="ltr">
+              <div class="router-sim-head">
+                <span class="router-sim-label" translate="no">FAILOVER CHAIN</span>
+                <button type="button" class="router-sim-btn" id="sim-failover-btn" data-i18n="work.harness.sim">Simulate failover</button>
+              </div>
+              <div class="router-nodes" id="router-nodes">
+                <span class="router-node is-active" data-engine="opencode" translate="no"><span class="node-led" aria-hidden="true"></span>opencode</span>
+                <span class="router-arrow" aria-hidden="true">→</span>
+                <span class="router-node" data-engine="copilot" translate="no"><span class="node-led" aria-hidden="true"></span>copilot</span>
+                <span class="router-arrow" aria-hidden="true">→</span>
+                <span class="router-node" data-engine="freellmapi" translate="no"><span class="node-led" aria-hidden="true"></span>:31415</span>
+              </div>
+              <p class="router-readout" id="router-readout" aria-live="polite" translate="no">PRIMARY OK · opencode · 142ms</p>
+            </div>
             <ul class="stack-tags" aria-label="HarnessXGate stack" translate="no">
               <li>Python</li>
               <li>CLI</li>
@@ -546,5 +635,37 @@
       </a>
     </div>
   </footer>
+  <dialog class="reel-dialog" id="reel-dialog" aria-label="EliMira Dev 5-second studio reel">
+    <div class="reel-dialog-frame">
+      <div class="reel-dialog-head">
+        <span class="reel-dialog-title" translate="no">ELIMIRA DEV · 9:16 REEL</span>
+        <button type="button" class="reel-dialog-close" id="reel-close-btn" aria-label="Close studio reel">✕</button>
+      </div>
+      <video
+        id="reel-dialog-video"
+        class="reel-dialog-video"
+        src="./media/elimira-demo.mp4"
+        poster="./media/elimira-demo-poster.jpg"
+        controls
+        loop
+        playsinline
+        preload="none"
+      ></video>
+    </div>
+  </dialog>
+
+  <dialog class="cmd-dialog" id="cmd-dialog" aria-label="Command palette">
+    <div class="cmd-shell">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input type="search" id="cmd-input" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="Jump to section, watch 9:16 demo, toggle language…">
+        <kbd class="cmd-esc" translate="no">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </dialog>
 </body>
 </html>
