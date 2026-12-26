@@ -19,6 +19,10 @@
         'EliMira Builds is a software studio led by Eli, working in English and Arabic. We build custom web apps, PostgreSQL backends, desktop POS software, and workflow automation tools.',
       'hero.ctaWork': 'See our work',
       'hero.ctaContact': 'Start a project',
+      'hero.stat1': 'Composite motion',
+      'hero.stat2': 'Native RTL parity',
+      'hero.stat3': 'Strict zero-inline policy',
+      'studio.reelBadge': 'LIVE · 5S REEL',
       'studio.kicker': 'Studio profile',
       'studio.leadLabel': 'Lead',
       'studio.leadValue': 'Eli',
@@ -43,6 +47,7 @@
       'work.harness.kind': 'Router & CLI',
       'work.harness.desc':
         'Zero-dependency Python multi-engine router with cooldown-aware failover, a local web dashboard, CLI, and stdio MCP server.',
+      'work.harness.sim': 'Simulate failover',
       'services.eyebrow': 'Services',
       'services.title': 'What we build',
       'services.intro':
@@ -77,6 +82,18 @@
         menuOpen: 'Open navigation menu',
         menuClose: 'Close navigation menu',
         copyEmail: 'Copy email address',
+        mute: 'Mute studio reel',
+        unmute: 'Unmute studio reel',
+        cmdPlaceholder: 'Jump to section, watch 9:16 demo, toggle language…',
+      },
+      cmd: {
+        watchReel: 'Watch full 9:16 demo reel (with audio)',
+        work: 'Jump to Selected Work',
+        failover: 'Simulate HarnessXGate failover',
+        services: 'Jump to Services',
+        contact: 'Jump to Contact',
+        copyEmail: 'Copy elimirabuilds@gmail.com',
+        toggleLang: 'التبديل إلى العربية (RTL)',
       },
     },
     ar: {
@@ -94,6 +111,10 @@
         'EliMira Builds استوديو برمجيات بقيادة إيلي في مصر، نعمل بالعربية والإنجليزية. نطوّر تطبيقات ويب مخصصة، وقواعد بيانات PostgreSQL، وأنظمة نقاط بيع، وأدوات أتمتة للعمل اليومي.',
       'hero.ctaWork': 'تصفح الأعمال',
       'hero.ctaContact': 'ابدأ مشروعاً',
+      'hero.stat1': 'حركة 60 إطار/ثانية',
+      'hero.stat2': 'دعم RTL أصيل',
+      'hero.stat3': 'سياسة أمان CSP صارمة',
+      'studio.reelBadge': 'مباشر · عرض 5ث',
       'studio.kicker': 'ملف الاستوديو',
       'studio.leadLabel': 'القيادة',
       'studio.leadValue': 'إيلي',
@@ -118,6 +139,7 @@
       'work.harness.kind': 'موجه وأداة سطر أوامر',
       'work.harness.desc':
         'موجه نماذج متعدد المحركات بلغة Python دون اعتماديات خارجية، مع تبديل تلقائي ذكي، ولوحة تحكم محلية، وأداة CLI، وخادم MCP.',
+      'work.harness.sim': 'محاكاة التبديل التلقائي',
       'services.eyebrow': 'الخدمات',
       'services.title': 'ما نبنيه',
       'services.intro':
@@ -152,6 +174,18 @@
         menuOpen: 'فتح قائمة التنقل',
         menuClose: 'إغلاق قائمة التنقل',
         copyEmail: 'نسخ عنوان البريد الإلكتروني',
+        mute: 'كتم صوت العرض',
+        unmute: 'تشغيل صوت العرض',
+        cmdPlaceholder: 'انتقل لقسم، شاهد العرض الكامل، أو بدّل اللغة…',
+      },
+      cmd: {
+        watchReel: 'مشاهدة عرض 9:16 الكامل بالصوت',
+        work: 'الانتقال إلى الأعمال المختارة',
+        failover: 'محاكاة التبديل التلقائي في HarnessXGate',
+        services: 'الانتقال إلى الخدمات',
+        contact: 'الانتقال إلى التواصل',
+        copyEmail: 'نسخ البريد elimirabuilds@gmail.com',
+        toggleLang: 'Switch to English (LTR)',
       },
     },
   };
@@ -175,6 +209,20 @@
   const copyLabel = document.getElementById('copy-email-label');
   const copyStatus = document.getElementById('copy-status');
   const metaDesc = document.querySelector('meta[name="description"]');
+  const scrollProgress = document.getElementById('scroll-progress');
+  const studioVideo = document.getElementById('studio-video');
+  const studioMuteBtn = document.getElementById('studio-mute-btn');
+  const studioExpandBtn = document.getElementById('studio-expand-btn');
+  const reelDialog = document.getElementById('reel-dialog');
+  const reelDialogVideo = document.getElementById('reel-dialog-video');
+  const reelCloseBtn = document.getElementById('reel-close-btn');
+  const simBtn = document.getElementById('sim-failover-btn');
+  const routerReadout = document.getElementById('router-readout');
+  const cmdTrigger = document.getElementById('cmd-trigger');
+  const cmdDialog = document.getElementById('cmd-dialog');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdList = document.getElementById('cmd-list');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let copyTimer = null;
 
@@ -212,6 +260,15 @@
     if (menuToggle) {
       const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
       menuToggle.setAttribute('aria-label', isOpen ? dict.aria.menuClose : dict.aria.menuOpen);
+    }
+    if (studioMuteBtn && studioVideo) {
+      studioMuteBtn.setAttribute('aria-label', studioVideo.muted ? dict.aria.unmute : dict.aria.mute);
+    }
+    if (cmdInput) {
+      cmdInput.setAttribute('placeholder', dict.aria.cmdPlaceholder);
+    }
+    if (cmdDialog && cmdDialog.open) {
+      renderCmdItems(cmdInput ? cmdInput.value : '');
     }
 
     try {
@@ -279,27 +336,397 @@
     return ok;
   }
 
+  async function triggerCopyEmail() {
+    if (!copyBtn || !copyLabel) return;
+    const email = copyBtn.getAttribute('data-email') || 'elimirabuilds@gmail.com';
+    try {
+      const copied = await copyEmailAddress(email);
+      if (!copied) return;
+      const dict = COPY[currentLang];
+      copyBtn.classList.add('is-copied');
+      copyLabel.textContent = dict['contact.copied'];
+      if (copyStatus) copyStatus.textContent = `${dict['contact.copied']}: ${email}`;
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyLabel.textContent = COPY[currentLang]['contact.copy'];
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2200);
+    } catch {
+      // Fallback keeps mailto link accessible without breaking UI.
+    }
+  }
+
   if (copyBtn && copyLabel) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') || 'elimirabuilds@gmail.com';
-      try {
-        const copied = await copyEmailAddress(email);
-        if (!copied) return;
-        const dict = COPY[currentLang];
-        copyBtn.classList.add('is-copied');
-        copyLabel.textContent = dict['contact.copied'];
-        if (copyStatus) copyStatus.textContent = `${dict['contact.copied']}: ${email}`;
-        window.clearTimeout(copyTimer);
-        copyTimer = window.setTimeout(() => {
-          copyBtn.classList.remove('is-copied');
-          copyLabel.textContent = COPY[currentLang]['contact.copy'];
-          if (copyStatus) copyStatus.textContent = '';
-        }, 2200);
-      } catch {
-        // Fallback keeps mailto link accessible without breaking UI.
+    copyBtn.addEventListener('click', triggerCopyEmail);
+  }
+
+  // --- Studio 5s Live Demo Reel + 9:16 Cinema Modal ---
+  if (studioVideo && reducedMotionQuery.matches) {
+    studioVideo.pause();
+  }
+
+  if (studioMuteBtn && studioVideo) {
+    studioMuteBtn.addEventListener('click', () => {
+      studioVideo.muted = !studioVideo.muted;
+      const unmuted = !studioVideo.muted;
+      studioMuteBtn.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+      studioMuteBtn.classList.toggle('is-unmuted', unmuted);
+      studioMuteBtn.setAttribute('aria-label', unmuted ? COPY[currentLang].aria.mute : COPY[currentLang].aria.unmute);
+      if (studioVideo.paused) {
+        studioVideo.play().catch(() => {});
       }
     });
   }
+
+  function openReelModal() {
+    if (!reelDialog || !reelDialogVideo) return;
+    if (studioVideo) studioVideo.pause();
+    reelDialog.showModal();
+    reelDialogVideo.currentTime = 0;
+    reelDialogVideo.muted = false;
+    reelDialogVideo.play().catch(() => {
+      reelDialogVideo.muted = true;
+      reelDialogVideo.play().catch(() => {});
+    });
+  }
+
+  function closeReelModal() {
+    if (!reelDialog || !reelDialog.open) return;
+    if (reelDialogVideo) reelDialogVideo.pause();
+    reelDialog.close();
+    if (studioVideo && !reducedMotionQuery.matches) {
+      studioVideo.play().catch(() => {});
+    }
+  }
+
+  if (studioExpandBtn) studioExpandBtn.addEventListener('click', openReelModal);
+  if (reelCloseBtn) reelCloseBtn.addEventListener('click', closeReelModal);
+  if (reelDialog) {
+    reelDialog.addEventListener('click', (e) => {
+      if (e.target === reelDialog) closeReelModal();
+    });
+    reelDialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeReelModal();
+    });
+  }
+
+  // --- HarnessXGate Live Multi-Engine Failover Simulator ---
+  const routerNodes = Array.from(document.querySelectorAll('#router-nodes .router-node'));
+  let simBusy = false;
+  function runFailoverSimulation() {
+    if (simBusy || routerNodes.length < 3 || !routerReadout) return;
+    simBusy = true;
+    routerNodes.forEach((n) => n.classList.remove('is-active', 'is-fault', 'is-recovering'));
+    routerNodes[0].classList.add('is-fault');
+    routerReadout.textContent = 'FAULT · opencode timeout -> failing over…';
+    window.setTimeout(() => {
+      routerNodes[1].classList.add('is-recovering');
+      routerReadout.textContent = 'TRYING · copilot/gpt-6-luna -> rate limit…';
+      window.setTimeout(() => {
+        routerNodes[1].classList.remove('is-recovering');
+        routerNodes[1].classList.add('is-fault');
+        routerNodes[2].classList.add('is-active');
+        routerReadout.textContent = 'ROUTED · freellmapi :31415 · 189ms · 0 dropped';
+        window.setTimeout(() => {
+          routerNodes.forEach((n) => n.classList.remove('is-active', 'is-fault', 'is-recovering'));
+          routerNodes[0].classList.add('is-active');
+          routerReadout.textContent = 'PRIMARY OK · opencode · 142ms';
+          simBusy = false;
+        }, 2600);
+      }, 680);
+    }, 680);
+  }
+
+  if (simBtn) {
+    simBtn.addEventListener('click', runFailoverSimulation);
+  }
+
+  // --- Scroll Progress Rail + Active Section Spy ---
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const observedSections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  let scrollTick = false;
+  function updateScrollState() {
+    scrollTick = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    let activeId = '';
+    const offset = window.scrollY + 220;
+    observedSections.forEach((sec) => {
+      if (sec.offsetTop <= offset) activeId = sec.id;
+    });
+    navAnchors.forEach((a) => {
+      a.classList.toggle('is-active', activeId && a.getAttribute('href') === `#${activeId}`);
+    });
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        window.requestAnimationFrame(updateScrollState);
+      }
+    },
+    { passive: true }
+  );
+
+  // --- Cursor-Tracked Specular Bezel Illumination ---
+  if (window.matchMedia('(pointer: fine)').matches && !reducedMotionQuery.matches) {
+    document.querySelectorAll('.bezel-shell').forEach((card) => {
+      let frame = 0;
+      let px = 0;
+      let py = 0;
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          px = e.clientX - rect.left;
+          py = e.clientY - rect.top;
+          if (!frame) {
+            frame = window.requestAnimationFrame(() => {
+              card.style.setProperty('--mx', `${px.toFixed(1)}px`);
+              card.style.setProperty('--my', `${py.toFixed(1)}px`);
+              frame = 0;
+            });
+          }
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  // --- Spring-Damped Magnetic Ambient Dot Field (Violet / Cyan / Emerald) ---
+  function setupAmbientField() {
+    const canvas = document.getElementById('ambient-field');
+    if (!canvas || reducedMotionQuery.matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let dots = [];
+    let rafId = 0;
+    const pointer = { x: -9999, y: -9999, active: false };
+    const palette = [
+      [167, 139, 250], // violet-glow
+      [34, 211, 238],  // cyan-glow
+      [0, 229, 153],   // emerald-glow
+    ];
+
+    function buildGrid() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const step = width < 768 ? 56 : 44;
+      dots = [];
+      let idx = 0;
+      for (let y = step * 0.5; y < height; y += step) {
+        for (let x = step * 0.5; x < width; x += step) {
+          dots.push({ ox: x, oy: y, x, y, vx: 0, vy: 0, color: palette[idx % palette.length] });
+          idx += 1;
+        }
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      const radius = 155;
+      for (let i = 0; i < dots.length; i += 1) {
+        const d = dots[i];
+        let influence = 0;
+        if (pointer.active) {
+          const dx = d.ox - pointer.x;
+          const dy = d.oy - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < radius && dist > 0.001) {
+            influence = 1 - dist / radius;
+            const push = influence * 15;
+            d.vx += (d.ox + (dx / dist) * push - d.x) * 0.16;
+            d.vy += (d.oy + (dy / dist) * push - d.y) * 0.16;
+          } else {
+            d.vx += (d.ox - d.x) * 0.11;
+            d.vy += (d.oy - d.y) * 0.11;
+          }
+        } else {
+          d.vx += (d.ox - d.x) * 0.11;
+          d.vy += (d.oy - d.y) * 0.11;
+        }
+        d.vx *= 0.78;
+        d.vy *= 0.78;
+        d.x += d.vx;
+        d.y += d.vy;
+
+        const alpha = 0.08 + influence * 0.44;
+        const r = 1.05 + influence * 1.45;
+        const [cr, cg, cb] = d.color;
+        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = window.requestAnimationFrame(render);
+    }
+
+    function start() {
+      if (!rafId) rafId = window.requestAnimationFrame(render);
+    }
+
+    function stop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    buildGrid();
+    start();
+
+    window.addEventListener('resize', buildGrid, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      },
+      { passive: true }
+    );
+    window.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
+
+  // --- Bilingual Raycast-Style Command Palette (Ctrl+K / Cmd+K) ---
+  let cmdSelected = 0;
+  let cmdFiltered = [];
+
+  function getCmdActions() {
+    const c = COPY[currentLang].cmd;
+    return [
+      { id: 'reel', label: c.watchReel, tag: 'DEMO', run: () => openReelModal() },
+      { id: 'work', label: c.work, tag: '#work', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
+      {
+        id: 'failover',
+        label: c.failover,
+        tag: 'LIVE',
+        run: () => {
+          document.getElementById('sim-failover-btn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.setTimeout(runFailoverSimulation, 350);
+        },
+      },
+      { id: 'services', label: c.services, tag: '#services', run: () => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }) },
+      { id: 'contact', label: c.contact, tag: '#contact', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
+      { id: 'copy', label: c.copyEmail, tag: 'MAIL', run: () => triggerCopyEmail() },
+      { id: 'lang', label: c.toggleLang, tag: 'EN/AR', run: () => applyLanguage(currentLang === 'en' ? 'ar' : 'en') },
+    ];
+  }
+
+  function renderCmdItems(query) {
+    if (!cmdList) return;
+    const q = (query || '').trim().toLowerCase();
+    const actions = getCmdActions();
+    cmdFiltered = q ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q)) : actions;
+    if (cmdSelected >= cmdFiltered.length) cmdSelected = 0;
+    cmdList.textContent = '';
+    cmdFiltered.forEach((act, idx) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = idx === cmdSelected ? 'cmd-item is-selected' : 'cmd-item';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === cmdSelected ? 'true' : 'false');
+      const lbl = document.createElement('span');
+      lbl.textContent = act.label;
+      const tag = document.createElement('span');
+      tag.className = 'cmd-tag';
+      tag.textContent = act.tag;
+      btn.appendChild(lbl);
+      btn.appendChild(tag);
+      btn.addEventListener('mouseenter', () => {
+        cmdSelected = idx;
+        updateCmdSelection();
+      });
+      btn.addEventListener('click', () => {
+        closeCmdDialog();
+        act.run();
+      });
+      li.appendChild(btn);
+      cmdList.appendChild(li);
+    });
+  }
+
+  function updateCmdSelection() {
+    if (!cmdList) return;
+    Array.from(cmdList.querySelectorAll('.cmd-item')).forEach((el, idx) => {
+      el.classList.toggle('is-selected', idx === cmdSelected);
+      el.setAttribute('aria-selected', idx === cmdSelected ? 'true' : 'false');
+    });
+  }
+
+  function openCmdDialog() {
+    if (!cmdDialog) return;
+    cmdSelected = 0;
+    if (cmdInput) cmdInput.value = '';
+    renderCmdItems('');
+    cmdDialog.showModal();
+    if (cmdInput) cmdInput.focus();
+  }
+
+  function closeCmdDialog() {
+    if (cmdDialog && cmdDialog.open) cmdDialog.close();
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdDialog);
+  if (cmdInput) {
+    cmdInput.addEventListener('input', () => {
+      cmdSelected = 0;
+      renderCmdItems(cmdInput.value);
+    });
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && cmdFiltered.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected + 1) % cmdFiltered.length;
+        updateCmdSelection();
+      } else if (e.key === 'ArrowUp' && cmdFiltered.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected - 1 + cmdFiltered.length) % cmdFiltered.length;
+        updateCmdSelection();
+      } else if (e.key === 'Enter' && cmdFiltered[cmdSelected]) {
+        e.preventDefault();
+        const act = cmdFiltered[cmdSelected];
+        closeCmdDialog();
+        act.run();
+      }
+    });
+  }
+  if (cmdDialog) {
+    cmdDialog.addEventListener('click', (e) => {
+      if (e.target === cmdDialog) closeCmdDialog();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdDialog && cmdDialog.open) closeCmdDialog();
+      else openCmdDialog();
+    }
+  });
 
   function setupReveal() {
     const targets = document.querySelectorAll('[data-reveal]');
@@ -333,4 +760,6 @@
 
   applyLanguage(currentLang);
   setupReveal();
+  setupAmbientField();
+  updateScrollState();
 })();
